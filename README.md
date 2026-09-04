@@ -15,10 +15,23 @@ and the need for high recall without drowning analysts in false positives.
 - **React dashboard** to submit test transactions and watch the flagged/legit feed update live
 
 ## Model Pipeline
+
+The chart below is generated directly from a real run of `model/train.py` on this
+repository's synthetic dataset (not a mockup):
+
+![Model performance: ROC curve and confusion matrix](images/model_performance.png)
+
 1. `model/train.py` generates realistic synthetic transaction data (amount, time of day, distance from home, device age, transaction frequency, merchant risk) and engineers derived features
 2. Random Forest + XGBoost are trained on SMOTE-balanced data, then their probabilities are averaged
 3. The combined probability is checked against a tuned threshold (0.35) to decide whether to flag a transaction
 4. `app.py` loads the saved model and exposes it via a Flask REST API, logging every scored transaction to SQLite
+
+## Screenshots
+
+Add your own screenshots here once you run the app locally - for example,
+the main dashboard view and one key interaction (e.g. a completed action or
+a filled-in result). Save images under an `images/` folder and reference them
+like: `![Dashboard](images/dashboard.png)`
 
 ## Getting Started
 
