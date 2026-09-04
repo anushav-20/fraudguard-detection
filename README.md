@@ -26,12 +26,6 @@ repository's synthetic dataset (not a mockup):
 3. The combined probability is checked against a tuned threshold (0.35) to decide whether to flag a transaction
 4. `app.py` loads the saved model and exposes it via a Flask REST API, logging every scored transaction to SQLite
 
-## Screenshots
-
-Add your own screenshots here once you run the app locally - for example,
-the main dashboard view and one key interaction (e.g. a completed action or
-a filled-in result). Save images under an `images/` folder and reference them
-like: `![Dashboard](images/dashboard.png)`
 
 ## Getting Started
 
